@@ -82,7 +82,7 @@ int ribi::sema::MenuDialog::ExecuteSpecific(const std::vector<std::string>& argv
   const boost::shared_ptr<QImage> result { MainDialog().CreateSecretMessageRed(source,message) };
   result->save(result_filename.c_str());
   assert(fileio::FileIo().IsRegularFile(result_filename));
-  return 1;
+  return 0;
 }
 
 ribi::About ribi::sema::MenuDialog::GetAbout() const noexcept
