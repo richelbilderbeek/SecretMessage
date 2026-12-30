@@ -5,3 +5,8 @@ SecretMessage
 WebAssembly
 codecov
 io
+CI
+GoatCounter
+Zensical
+ID
+GPL
