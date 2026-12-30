@@ -31,7 +31,7 @@ The requirements of these requirements.
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R3.1 | The code is at <https://github.com/richelbilderbeek/SecretMessage> | Done | [1](https://github.com/richelbilderbeek/SecretMessage) |
+| R3.1 | The code is in [a public repository](https://github.com/richelbilderbeek/SecretMessage) | Done | [1](https://github.com/richelbilderbeek/SecretMessage) |
 | R3.2 | Written in C++ | Done | [1](https://github.com/richelbilderbeek/SecretMessage/blob/main/main.cpp) |
 | R3.3 | SecretMessage is free software, with the GPL 3.0 license | Done | [1](https://github.com/richelbilderbeek/SecretMessage/blob/main/LICENSE) |
 
