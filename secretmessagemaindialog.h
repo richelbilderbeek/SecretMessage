@@ -1,12 +1,7 @@
 #ifndef SECRETMESSAGEMAINDIALOG_H
 #define SECRETMESSAGEMAINDIALOG_H
 
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Weffc++"
-#include <boost/shared_ptr.hpp>
-#pragma GCC diagnostic pop
-
-struct QImage;
+class QImage;
 typedef unsigned int QRgb;
 
 namespace ribi {
@@ -16,13 +11,13 @@ struct MainDialog
 {
   MainDialog();
 
-  const boost::shared_ptr<QImage> CreateSecretMessageRed(
-    const boost::shared_ptr<const QImage>& plain,
-    const boost::shared_ptr<const QImage>& secret
+  QImage CreateSecretMessageRed(
+    const QImage& plain,
+    const QImage& secret
   ) const noexcept;
 
-  const boost::shared_ptr<QImage> ExtractMessageRed(
-    const boost::shared_ptr<const QImage>& secret
+  QImage ExtractMessageRed(
+    const QImage& secret
   ) const noexcept;
 
   bool IsWhite(const QRgb& rgb) const noexcept;

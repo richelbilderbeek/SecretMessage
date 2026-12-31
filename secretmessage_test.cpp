@@ -6,8 +6,6 @@
 #include <string>
 #include <vector>
 
-#include <boost/shared_ptr.hpp>
-
 #include <QApplication>
 #include <QDir>
 #include <QFile>
@@ -63,13 +61,13 @@ QImage create_message()
 void test_main_dialog()
 {
   const ribi::sema::MainDialog d;
-  const boost::shared_ptr<const QImage> source(new QImage(create_source()));
-  const boost::shared_ptr<const QImage> message(new QImage(create_message()));
-  const boost::shared_ptr<const QImage> result = d.CreateSecretMessageRed(source, message);
-  check(*result != *source, "Hiding a message changes the image");
-  const boost::shared_ptr<const QImage> extracted = d.ExtractMessageRed(result);
-  check(!d.IsWhite(extracted->pixel(0, 0)), "The message pixel is extracted");
-  check(d.IsWhite(extracted->pixel(1, 1)), "The other pixels are not part of the message");
+  const QImage source = create_source();
+  const QImage message = create_message();
+  const QImage result = d.CreateSecretMessageRed(source, message);
+  check(result != source, "Hiding a message changes the image");
+  const QImage extracted = d.ExtractMessageRed(result);
+  check(!d.IsWhite(extracted.pixel(0, 0)), "The message pixel is extracted");
+  check(d.IsWhite(extracted.pixel(1, 1)), "The other pixels are not part of the message");
   check(d.IsWhite(qRgb(255, 255, 255)), "White is white");
   check(!d.IsWhite(qRgb(0, 0, 0)), "Black is not white");
 }

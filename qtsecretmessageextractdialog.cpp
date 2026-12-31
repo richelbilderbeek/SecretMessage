@@ -5,7 +5,6 @@
 #include "qtsecretmessageextractdialog.h"
 
 #include <cassert>
-#include <boost/shared_ptr.hpp>
 
 #include <QFileDialog>
 
@@ -36,13 +35,9 @@ void ribi::sema::QtExtractDialog::on_button_load_clicked()
 
   //Convert
   {
-    const boost::shared_ptr<const QImage> source {
-      new QImage(filename.c_str())
-    };
-    const boost::shared_ptr<const QImage> result {
-      MainDialog().ExtractMessageRed(source)
-    };
-    QPixmap pixmap { QPixmap::fromImage(*result) };
+    const QImage source(filename.c_str());
+    const QImage result = MainDialog().ExtractMessageRed(source);
+    QPixmap pixmap { QPixmap::fromImage(result) };
     ui->label_result->setPixmap(pixmap);
   }
   ui->label_todo->hide();

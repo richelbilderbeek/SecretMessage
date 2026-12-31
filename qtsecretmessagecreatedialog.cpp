@@ -6,7 +6,6 @@
 
 #include <cassert>
 
-#include <boost/shared_ptr.hpp>
 
 #include <QFileDialog>
 
@@ -58,16 +57,10 @@ void ribi::sema::QtSecretMessageCreateDialog::on_button_load_secret_clicked()
   }
   //Convert
   {
-    const boost::shared_ptr<const QImage> source {
-      new QImage(ui->label_original->pixmap()->toImage())
-    };
-    const boost::shared_ptr<const QImage> message {
-      new QImage(ui->label_secret->pixmap()->toImage())
-    };
-    const boost::shared_ptr<const QImage> result {
-      MainDialog().CreateSecretMessageRed(source,message)
-    };
-    QPixmap pixmap { QPixmap::fromImage(*result) };
+    const QImage source = ui->label_original->pixmap()->toImage();
+    const QImage message = ui->label_secret->pixmap()->toImage();
+    const QImage result = MainDialog().CreateSecretMessageRed(source,message);
+    QPixmap pixmap { QPixmap::fromImage(result) };
     ui->label_result->setPixmap(pixmap);
   }
 }

@@ -19,24 +19,22 @@ ribi::sema::MainDialog::MainDialog()
 
 //Makes all red pixels even, except when there's a message pixel
 //From http://www.richelbilderbeek.nl/CppAddMessageRed.htm
-const boost::shared_ptr<QImage> ribi::sema::MainDialog::CreateSecretMessageRed(
-  const boost::shared_ptr<const QImage>& original,
-  const boost::shared_ptr<const QImage>& message
+QImage ribi::sema::MainDialog::CreateSecretMessageRed(
+  const QImage& original,
+  const QImage& message
 ) const noexcept
 {
-  const int width  { std::min(original->width() ,message->width() ) };
-  const int height { std::min(original->height(),message->height()) };
-  const boost::shared_ptr<QImage> result {
-    new QImage(width,height,QImage::Format_RGB32)
-  };
-  assert(original);
-  assert(message);
-  assert(result);
+  const int width  { std::min(original.width() ,message.width() ) };
+  const int height { std::min(original.height(),message.height()) };
+  QImage result(width,height,QImage::Format_RGB32);
+  assert(!original.isNull());
+  assert(!message.isNull());
+  assert(!result.isNull());
   //Get the pixel offsets
-  const int dx1 = (original->width()  - width ) / 2;
-  const int dx2 = (message->width()   - width ) / 2;
-  const int dy1 = (original->height() - height) / 2;
-  const int dy2 = (message->height()  - height) / 2;
+  const int dx1 = (original.width()  - width ) / 2;
+  const int dx2 = (message.width()   - width ) / 2;
+  const int dy1 = (original.height() - height) / 2;
+  const int dy2 = (message.height()  - height) / 2;
   assert(dx1 >= 0);
   assert(dx2 >= 0);
   assert(dy1 >= 0);
@@ -52,20 +50,20 @@ const boost::shared_ptr<QImage> ribi::sema::MainDialog::CreateSecretMessageRed(
       assert(x1 >= 0);
       assert(x2 >= 0);
       assert(x3 >= 0);
-      assert(x1 < original->width());
-      assert(x2 < message->width());
-      assert(x3 < result->width()  );
+      assert(x1 < original.width());
+      assert(x2 < message.width());
+      assert(x3 < result.width()  );
       const int y1 = dy1 + y;
       const int y2 = dy2 + y;
       const int y3 = y;
       assert(y1 >= 0);
       assert(y2 >= 0);
       assert(y3 >= 0);
-      assert(y1 < original->height());
-      assert(y2 < message->height());
-      assert(y3 < result->height());
+      assert(y1 < original.height());
+      assert(y2 < message.height());
+      assert(y3 < result.height());
       //Get original's pixel
-      QRgb pixel = original->pixel(x1,y1);
+      QRgb pixel = original.pixel(x1,y1);
       int r = qRed(pixel);
       const int g = qGreen(pixel);
       const int b = qBlue(pixel);
@@ -78,25 +76,23 @@ const boost::shared_ptr<QImage> ribi::sema::MainDialog::CreateSecretMessageRed(
       assert(r%2 == 0);
       assert(r <= 254);
       //Add message
-      if (IsWhite(message->pixel(x2,y2))) ++r;
+      if (IsWhite(message.pixel(x2,y2))) ++r;
       //Write to result image
-      result->setPixel(x3,y3,qRgb(r,g,b));
+      result.setPixel(x3,y3,qRgb(r,g,b));
     }
   }
   return result;
 }
 
-const boost::shared_ptr<QImage> ribi::sema::MainDialog::ExtractMessageRed(
-  const boost::shared_ptr<const QImage>& original
+QImage ribi::sema::MainDialog::ExtractMessageRed(
+  const QImage& original
 ) const noexcept
 {
-  const int width  { original->width()  };
-  const int height { original->height() };
-  const boost::shared_ptr<QImage> result {
-    new QImage(width,height,QImage::Format_RGB32)
-  };
-  assert(original && "Image is NULL");
-  assert(result && "Image is NULL");
+  const int width  { original.width()  };
+  const int height { original.height() };
+  QImage result(width,height,QImage::Format_RGB32);
+  assert(!original.isNull());
+  assert(!result.isNull());
 
   //Get sizes and set size
   for (int y=0; y!=height; ++y)
@@ -104,7 +100,7 @@ const boost::shared_ptr<QImage> ribi::sema::MainDialog::ExtractMessageRed(
     for(int x=0; x!=width; ++x)
     {
       //Get original's pixel
-      const QRgb color { original->pixel(x,y) };
+      const QRgb color { original.pixel(x,y) };
       const int r = qRed(color);
       //const int g = qGreen(color);
       //const int b = qBlue(color);
@@ -112,12 +108,12 @@ const boost::shared_ptr<QImage> ribi::sema::MainDialog::ExtractMessageRed(
       if (r%2 == 0)
       {
         //No message pixel
-        result->setPixel(x,y,qRgb(0,0,0));
+        result.setPixel(x,y,qRgb(0,0,0));
       }
       else
       {
         //Message pixel
-        result->setPixel(x,y,qRgb(255,255,255));
+        result.setPixel(x,y,qRgb(255,255,255));
       }
     }
   }
@@ -155,13 +151,13 @@ void ribi::sema::TestMainDialog() noexcept
     qt_message_file.copy(message_file.c_str());
   }
   assert(fileio::FileIo().IsRegularFile(source_file));
-  const boost::shared_ptr<QImage> source { new QImage(source_file.c_str()) };
+  const QImage source(source_file.c_str());
   assert(fileio::FileIo().IsRegularFile(message_file));
-  const boost::shared_ptr<QImage> message { new QImage(message_file.c_str()) };
-  const boost::shared_ptr<QImage> result { MainDialog().CreateSecretMessageRed(source,message) };
-  assert(*result != *source);
-  const boost::shared_ptr<QImage> message_again { MainDialog().ExtractMessageRed(result) };
-  assert(message_again);
+  const QImage message(message_file.c_str());
+  const QImage result = MainDialog().CreateSecretMessageRed(source,message);
+  assert(result != source);
+  const QImage message_again = MainDialog().ExtractMessageRed(result);
+  assert(!message_again.isNull());
   fileio::FileIo().DeleteFile(source_file);
   fileio::FileIo().DeleteFile(message_file);
 }
